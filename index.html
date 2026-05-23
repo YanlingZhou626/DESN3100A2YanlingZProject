@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Law Changed. The Workforce Didn't.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- hero -->
+  <header class="site-header">
+    <div class="header-accent-bar"></div>
+    <div class="grain"></div>
+
+    <div class="header-inner">
+      <div class="kicker">
+        <span class="kicker-rule"></span>
+        <span class="kicker-text">DESN3100 | Interactive Visualisation Project | YANLING ZHOU</span>
+      </div>
+
+      <h1>
+        <span class="h1-line line-1">Women are protected by law</span>
+        <span class="h1-line line-2">BUT still left behind</span>
+      </h1>
+
+      <div class="standfirst-block">
+        <p class="standfirst">Over the past fifty years, much of the world has outlawed gender discrimination at work. Yet across almost every region, women still participate in paid employment at significantly lower rates than men.</p>
+        <p class="standfirst-question">If the laws changed, why didn't the workforce?</p>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-inner">
+          <span class="scroll-line"></span>
+          <span class="scroll-label">Scroll to explore</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- intro prose -->
+  <div class="prose fade-in">
+    <p>
+      For decades, governments around the world have introduced laws intended to protect women from workplace discrimination. 
+      On paper, the trend is unmistakable: legal protections expanded across much of the world after the 1970s.
+    </p>
+    <p>But legal equality and workforce equality are not the same thing.</p>
+    <p>
+      Even as anti-discrimination laws spread, women continued to participate in the labour force at lower rates than men. 
+      The gap persisted across generations, economies, and political systems.
+    </p>
+    <p class="prose-emphasis">The numbers raise a difficult question: Why hasn't legal progress translated into equal participation?</p>
+  </div>
+
+
+  <!-- expert quote  -->
+  <div class="expert-quote fade-in">
+    <div class="expert-quote-inner">
+      <blockquote>
+        "The most important thing we can do is to change the social contract — not just pass laws, but change the norms, change the expectations, change the way we think about the distribution of work between men and women."
+      </blockquote>
+      <cite>Claudia Goldin &mdash; Nobel Laureate in Economics, Harvard University</cite>
+    </div>
+  </div>
+
+   <!-- data callouts -->
+  <div class="data-callout fade-in">
+    <div class="callout-card">
+      <div class="callout-num">47%</div>
+      <div class="callout-label">Women's global labour participation rate</div>
+    </div>
+    <div class="callout-card accent">
+      <div class="callout-num">72%</div>
+      <div class="callout-label">Men's global labour participation rate</div>
+    </div>
+    <div class="callout-card warn">
+      <div class="callout-num">25%</div>
+      <div class="callout-label">Persistent participation gap worldwide</div>
+    </div>
+  </div>
+
+   <!-- chart 1: bubble chart -->
+  <div class="section-hed fade-in">
+    <div class="hed-label">01 — Legal Landscape</div>
+    <h2>The spread of legal protection<br>across the world</h2>
+  </div>
+
+  <div class="chart-wrap">
+    <div id="bubble-chart"></div>
+    <div id="chart-hint" class="chart-hint">
+      <span class="chart-hint-icon">↔</span>
+      <span>Drag the slider or press Play to animate across decades</span>
+      <button class="chart-hint-close" onclick="dismissHint()" aria-label="Dismiss">✕</button>
+    </div>
+    <div class="stat-overlay">
+      <div class="stat-counts">
+        <div class="stat-mini">
+          <div class="stat-mini-val protected-text" id="count-protected">—</div>
+          <div class="stat-mini-label">Protected</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-mini">
+          <div class="stat-mini-val unprotected-text" id="count-unprotected">—</div>
+          <div class="stat-mini-label">Unprotected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="custom-tooltip">
+    <div class="tip-country"></div>
+    <div class="tip-pop"></div>
+    <span class="tip-badge"></span>
+  </div>
+
+  <div class="prose fade-in">
+    <p>Over time, more and more countries moved into the "protected by law" category.</p>
+    <p>By the 2020s, legal protection against gender-based employment discrimination had become the global norm rather than the exception.</p>
+    <p>But even as these protections expanded, women's participation in paid work remained consistently lower than men's.</p>
+    <p class="prose-emphasis">The laws changed faster than the workforce did.</p>
+  </div>
+
+
+  <!-- transition band -->
+  <div class="transition-band fade-in">
+    <p>"Legal rules are necessary but not sufficient. They create the possibility of change &mdash; they do not guarantee it." &mdash; Amartya Sen, Development as Freedom</p>
+  </div>
+
+
+  <!-- chart 2: layered area chart -->
+  <div class="section-hed fade-in">
+    <div class="hed-label">02 — The Participation Gap</div>
+    <h2>Women are still far less likely<br>to be in the workforce</h2>
+  </div>
+
+  <div class="prose fade-in" style="padding-top: 20px; padding-bottom: 32px;">
+    <p>
+      Across nearly every region of the world, women remain consistently underrepresented in paid work.
+      The imbalance is not temporary. It has survived recessions, recoveries, political shifts, and decades of legal reform.
+    </p>
+    <p class="prose-emphasis">The workforce gap did not disappear when discrimination became illegal.</p>
+  </div>
+
+  <section id="layered-section">
+    <div id="layered-chart"></div>
+  </section>
+
+  <div id="area-tooltip">
+    <div class="area-tip-year"></div>
+    <div class="area-tip-row">
+      <div class="area-tip-dot" id="dot-female"></div>
+      <span>Women</span>
+      <span class="area-tip-val" id="val-female"></span>
+    </div>
+    <div class="area-tip-row">
+      <div class="area-tip-dot" id="dot-male"></div>
+      <span>Men</span>
+      <span class="area-tip-val" id="val-male"></span>
+    </div>
+  </div>
+
+  <div class="pullquote fade-in">
+    <blockquote>
+      <span class="pq-mark">"</span>
+      Despite legal equality expanding globally, workforce equality has not followed.
+    </blockquote>
+  </div>
+
+  <div class="prose fade-in">
+    <p>Decade after decade, the gap barely changes.</p>
+    <p>Even as new laws were introduced around the world, women continued to participate in paid work at significantly lower rates than men.</p>
+    <p>The equality line stays out of reach.</p>
+    <p>So the question is no longer whether discrimination laws exist.</p>
+    <p class="prose-emphasis">The question is why the workforce gap still remains.</p>
+  </div>
+
+
+  <!-- chart 3: diverging bar chart -->
+  <div class="section-hed fade-in">
+    <div class="hed-label">03 — Behind the Numbers</div>
+    <h2>The structural forces law<br>alone cannot fix</h2>
+  </div>
+
+  <div class="prose fade-in" style="padding-top: 20px; padding-bottom: 32px;">
+    <p>Legal protections address what employers are forbidden to do. 
+      They say little about what happens at home, in social expectations, or in the invisible calculations 
+      women make when deciding whether formal employment is viable at all.
+    </p>
+  </div>
+
+  <section id="diverging-section">
+    <div id="diverging-chart"></div>
+  </section>
+  
+  <div class="prose fade-in">
+    <p>
+      The modern labour market was not designed around women's lives. 
+      It was built on the assumption of an uninterrupted career like 
+      no pregnancies, no school pickups, no ageing parents to care for. 
+      Those assumptions were never written into law. They didn't need to be. 
+      They were baked into the structure itself.
+    </p>
+    <p>
+      Anti-discrimination legislation layered on top of a system 
+      that had never accounted for the people it was now told to include.
+    </p>
+    <p>The data shows what happens when you add rights without changing the architecture.</p>
+    <p class="prose-emphasis">Closing the gap will require more than protection. It will require redesign.</p>
+  </div>
+
+  <div class="pullquote fade-in">
+    <blockquote>
+      <span class="pq-mark">"</span>
+      Legal protections can open the door to employment. 
+      Yet they cannot alone address the unequal distribution of caregiving, time, 
+      and opportunity that continues to shape women’s participation in the workforce.
+    </blockquote>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    function dismissHint() {
+      const hint = document.getElementById('chart-hint');
+      hint.classList.add('chart-hint--dismissed');
+    }
+
+    // auto-dismiss after 6 second
+    setTimeout(() => {
+      const hint = document.getElementById('chart-hint');
+      if (hint && !hint.classList.contains('chart-hint--dismissed')) {
+        hint.classList.add('chart-hint--dismissed');
+      }
+    }, 6000);
+  </script>
+
+  <script>
+    // fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
